@@ -8,7 +8,6 @@ import { HeroSection } from '../components/HeroSection'
 import { AboutMe } from '../components/AboutMe'
 import { SkillsSection } from '../components/SkillsSection'
 import { Projects } from '../components/Projects'
-import { Currently } from '../components/Currently'
 import { Education } from '../components/Education'
 
 import { ContactMe } from '../components/ContactMe'
@@ -38,7 +37,6 @@ const Home = () => {
         <AboutMe />
         <SkillsSection />
         <Projects />
-        <Currently />
         <Education />
 
         <ContactMe />

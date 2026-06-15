@@ -1,6 +1,7 @@
+
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowDown, MapPin, FileText } from "lucide-react";
 
 const ROLES = [
   "Full Stack Developer",
@@ -186,6 +187,18 @@ export const HeroSection = () => {
             <a href="#projects" className="cosmic-button">
               View My Work
             </a>
+            <a 
+              href="/Resume.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 text-sm font-medium tracking-wide text-primary transition-all duration-500 ease-in-out rounded-full border border-primary/40 overflow-hidden hover:border-primary hover:text-primary-foreground hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]"
+            >
+              {/* Background Fill Animation */}
+              <span className="absolute inset-0 w-full h-full -translate-x-full bg-primary transition-transform duration-500 ease-out group-hover:translate-x-0" />
+              
+              <FileText className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:scale-110" />
+              <span className="relative z-10">Resume</span>
+            </a>
           </motion.div>
         </div>
       </div>
@@ -206,4 +219,3 @@ export const HeroSection = () => {
     </section>
   );
 };
-

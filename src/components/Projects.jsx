@@ -29,10 +29,10 @@ export const Projects = () => {
           A showcase of my recent work focusing on clean architecture, practical solutions, and high performance.
         </p>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <div className="group bg-card/40 backdrop-blur-xs border border-border rounded-3xl overflow-hidden shadow-lg hover:shadow-xl hover:border-primary/20 transition-all duration-500 grid grid-cols-1 md:grid-cols-2">
             {/* Project Image */}
-            <div className="h-64 md:h-auto overflow-hidden relative">
+            <div className="h-56 md:h-auto overflow-hidden relative">
               <img
                 src={project.image}
                 alt={project.title}
@@ -41,23 +41,23 @@ export const Projects = () => {
             </div>
 
             {/* Project Content */}
-            <div className="p-8 flex flex-col justify-between text-left">
+            <div className="p-6 flex flex-col justify-between text-left">
               <div>
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-3">
                   {project.tags.map((tag, idx) => (
-                    <span key={idx} className="px-3 py-1 border border-border/50 text-xs font-semibold rounded-full bg-secondary/80 text-secondary-foreground">
+                    <span key={idx} className="px-2.5 py-0.5 border border-border/50 text-[10px] font-semibold rounded-full bg-secondary/80 text-secondary-foreground uppercase tracking-wider">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-2xl font-extrabold mb-1 tracking-tight text-glow">
+                <h3 className="text-xl font-extrabold mb-1 tracking-tight text-glow">
                   {project.title}
                 </h3>
-                <p className="inline-block text-xs font-semibold text-primary bg-primary/10 border border-primary/20 rounded-full px-3.5 py-1.5 mb-4 leading-snug">
-                  Role-based system managing vehicle registration, licenses & insurance — Admin + Citizen workflows, end to end
+                <p className="inline-block text-[11px] font-semibold text-primary bg-primary/10 border border-primary/20 rounded-full px-3 py-1 mb-3 leading-snug">
+                  Role-based system managing vehicle registration, licenses & insurance
                 </p>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                   {project.description}
                 </p>
               </div>
@@ -71,17 +71,14 @@ export const Projects = () => {
                 >
                   View on GitHub <Github size={15} />
                 </a>
-                <span className="relative group/tip">
-                  <button
-                    disabled
-                    className="rounded-full py-2 px-6 text-xs font-bold flex items-center gap-2 border border-border text-muted-foreground cursor-not-allowed opacity-60 transition-all duration-300"
-                  >
-                    Live Demo <ExternalLink size={14} />
-                  </button>
-                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1 text-[11px] font-medium rounded-md bg-foreground text-background whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity duration-200">
-                    Coming Soon
-                  </span>
-                </span>
+                <a
+                  href="https://rto-management-system-five.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full py-2 px-6 text-xs font-bold flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-[0_0_15px_rgba(var(--primary),0.3)] hover:shadow-[0_0_20px_rgba(var(--primary),0.5)]"
+                >
+                  Live Demo <ExternalLink size={14} />
+                </a>
               </div>
             </div>
           </div>
