@@ -1,18 +1,18 @@
 import React, { useEffect } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import { StarBackground } from '../components/StarBackground'
-import { Navbar } from '../components/Navbar'
-import { HeroSection } from '../components/HeroSection'
-import { AboutMe } from '../components/AboutMe'
-import { SkillsSection } from '../components/SkillsSection'
-import { Projects } from '../components/Projects'
-import { Education } from '../components/Education'
+import { StarBackground } from '../components/ui/StarBackground'
+import { Navbar } from '../components/layout/Navbar'
+import { HeroSection } from '../components/sections/HeroSection'
+import { AboutMe } from '../components/sections/AboutMe'
+import { SkillsSection } from '../components/sections/SkillsSection'
+import { Projects } from '../components/sections/Projects'
+import { Education } from '../components/sections/Education'
 
-import { ContactMe } from '../components/ContactMe'
-import { Footer } from '../components/Footer'
-import { ScrollToTop } from '../components/ScrollToTop'
-
+import { ContactMe } from '../components/sections/ContactMe'
+import { Footer } from '../components/layout/Footer'
+import { ScrollToTop } from '../components/ui/ScrollToTop'
+import AppShell from '../components/layout/AppShell'
 
 const Home = () => {
   useEffect(() => {
@@ -23,26 +23,32 @@ const Home = () => {
   }, []);
 
   return (
-    <div className='min-h-screen bg-background text-foreground overflow-x-hidden'>
-      {/* Background Effects */}
-      <StarBackground />
-      {/* Navbar */}
-      <Navbar />
-      {/* Main Content */}
-      <main>
-        <HeroSection />
-        <AboutMe />
-        <SkillsSection />
-        <Projects />
-        <Education />
+    <>
+      <div className='min-h-screen text-foreground overflow-x-hidden'>
+        {/* Background Effects */}
+        <StarBackground />
 
-        <ContactMe />
-      </main>
+        {/* Floating Wrapper (Morphs on Theme Change) */}
+        <AppShell>
+          {/* Navbar */}
+          <Navbar />
+          {/* Main Content */}
+          <main>
+            <HeroSection />
+            <AboutMe />
+            <SkillsSection />
+            <Projects />
+            <Education />
+            <ContactMe />
+          </main>
 
-      {/* Footer */}
-      <Footer />
-      <ScrollToTop />
-    </div>
+          {/* Footer */}
+          <Footer />
+        </AppShell>
+
+        <ScrollToTop />
+      </div>
+    </>
   )
 }
 

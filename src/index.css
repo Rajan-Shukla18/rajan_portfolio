@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ── Tell Tailwind v4 that dark: variants should match [data-theme="dark"] ── */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
@@ -83,6 +86,8 @@
 }
 
 @layer base {
+
+  /* ── Light theme (default) ─────────────────────────────────────────── */
   :root {
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
@@ -95,7 +100,8 @@
     --border: 214 32% 91%;
   }
 
-  .dark {
+  /* ── Dark theme ────────────────────────────────────────────────────── */
+  [data-theme="dark"] {
     --background: 222 47% 4%;
     --foreground: 213 31% 91%;
 
@@ -116,7 +122,7 @@
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
@@ -128,6 +134,42 @@
   h5,
   h6 {
     font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ── Smooth theme transition for ALL elements ─────────────────────── */
+body,
+section,
+nav,
+button,
+.card,
+a,
+input,
+div,
+header,
+footer,
+main,
+span,
+p,
+h1, h2, h3, h4, h5, h6 {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* ── Floating toggle animation ────────────────────────────────────── */
+.theme-toggle {
+  animation: theme-float 4s ease-in-out infinite;
+}
+
+@keyframes theme-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
   }
 }
 
@@ -213,5 +255,4 @@
   margin: 0 auto;
   padding: 0;
   text-align: center;
-
 }

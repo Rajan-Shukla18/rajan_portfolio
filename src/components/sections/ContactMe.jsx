@@ -1,5 +1,5 @@
 import { Github, Instagram, Linkedin, Mail, MapPin, Send } from "lucide-react";
-import { cn } from "../lib/utils";
+import { cn } from "../../lib/utils";
 import emailjs from 'emailjs-com';
 import { useState } from "react";
 export const ContactMe = () => {
